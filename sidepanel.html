@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>DualTalk</title>
+  <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+  <header>
+    <div class="brand"><div class="logo">↔</div><div><h1>DualTalk</h1><p>AI-to-AI conversation bridge</p></div></div>
+    <span id="status" class="pill">Idle</span>
+  </header>
+  <main>
+    <section class="card">
+      <h2>Connection</h2>
+      <div class="connections">
+        <div class="connection"><span class="dot" id="chatgptDot"></span><div><b>ChatGPT</b><small id="chatgptState">Checking tabs…</small></div></div>
+        <div class="connection"><span class="dot" id="claudeDot"></span><div><b>Claude</b><small id="claudeState">Checking tabs…</small></div></div>
+      </div>
+      <button id="refreshTabs" class="secondary full">Refresh tab detection</button>
+      <p class="hint">Open and sign in to both websites in separate tabs.</p>
+    </section>
+
+    <section class="card">
+      <h2>New conversation</h2>
+      <label for="topic">Topic</label>
+      <textarea id="topic" rows="3" placeholder="Example: Will AI replace software engineers?"></textarea>
+      <div class="row">
+        <div class="field">
+          <label for="mode">Mode</label>
+          <select id="mode">
+            <option value="manual" selected>Manual review (no limit)</option>
+            <option value="auto">Auto-run</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="firstSpeaker">First speaker</label>
+          <select id="firstSpeaker"><option value="chatgpt">ChatGPT</option><option value="claude">Claude</option></select>
+        </div>
+      </div>
+      <div class="field" id="turnsField" style="display:none">
+        <label for="turns">Maximum responses (Auto-run)</label>
+        <input id="turns" type="number" min="2" max="100" value="10">
+      </div>
+      <div class="actions">
+        <button id="start" class="primary">Start conversation</button>
+        <button id="stop" class="danger" disabled>Stop</button>
+      </div>
+      <button id="clear" class="text-button">Clear transcript</button>
+    </section>
+
+    <section class="card transcript-card">
+      <div class="transcript-heading"><h2>Transcript</h2><span id="counter">0 responses</span></div>
+      <div id="error" class="error hidden"></div>
+      <div id="transcript" class="transcript"><div class="empty">Your AI conversation will appear here.</div></div>
+    </section>
+
+    <section id="reviewCard" class="card hidden">
+      <h2 id="reviewTitle">Review response</h2>
+      <p class="hint" id="reviewHint">Edit the message below before sending, or ignore it.</p>
+      <textarea id="pendingText" rows="6"></textarea>
+      <div class="actions">
+        <button id="approveSend" class="primary">Send</button>
+        <button id="ignoreReply" class="secondary">Ignore &amp; Retry</button>
+      </div>
+    </section>
+  </main>
+  <script src="sidepanel.js"></script>
+</body>
+</html>
