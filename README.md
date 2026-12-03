@@ -1,4 +1,4 @@
-# DualTalk — Chrome extension MVP
+# DualTalk - Chrome extension 
 
 DualTalk lets ChatGPT and Claude exchange messages through their open browser tabs. It uses page content scripts, not model APIs.
 
